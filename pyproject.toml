@@ -33,14 +33,34 @@ dependencies = [
     "gensim>=4.3",
     "wordcloud>=1.9",
     "pypdf>=4.0",
+    "transformers>=4.40,<4.50",
+    "spacy>=3.8,<4.0",
     # Week 11, semantic search & RAG demo (SBERT document embeddings + BM25)
     "sentence-transformers>=2.6,<3.0",
     "rank_bm25>=0.2",
+    # torch: directe dependency zodat de CPU-only source (zie [tool.uv.sources]) wordt toegepast
+    "torch>=2.1,<3.0",
+    # LangChain (RAG-uitbreiding week 11, optionele maar courante pijplijn)
+    "langchain>=1.0",
+    "langchain-community>=0.4",
+    "langchain-huggingface>=0.2",
+    "faiss-cpu>=1.12",
 
     # Utilities
     "tqdm>=4.66,<4.68",
     "requests>=2.31,<2.33",
 ]
+
+# torch (via sentence-transformers) wordt van de officiële CPU-only index gehaald.
+# Op Linux levert PyPI anders de CUDA-build op (~11 GB aan torch + nvidia-*),
+# wat `uv sync` veel te lang maakt voor deze cursus (demos draaien op CPU).
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [dependency-groups]
 dev = [

@@ -12,3 +12,7 @@
 - https://pep8.org/
 - https://www.python.org
 - https://benfred.github.io/implicit/
+- https://spacy.io/
+- https://docs.langchain.com/
+- https://github.com/dorianbrown/rank_bm25
+- https://sbert.net/
